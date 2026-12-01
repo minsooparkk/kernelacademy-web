@@ -56,6 +56,9 @@ export const AUTHOR = {
   url: 'https://kernelacademy.io/about',
 } as const;
 
+/** 오프라인 부트캠프 경로. 같은 도메인 하위 경로에서 별도 프로젝트로 운영한다. */
+export const BOOTCAMP_PATH = '/bootcamp/' as const;
+
 /** GNB — 5개 상한 (14번 §2-1). 지금 3개. */
 export const NAV = [
   {
@@ -75,12 +78,53 @@ export const NAV = [
       { label: '프로그램 소개', href: '/program' },
       { label: '기능별 훈련', href: '/program/blocks' },
       { label: '워크플로우', href: '/program/workflows' },
+      { label: '오프라인 부트캠프', href: `${BOOTCAMP_PATH}?utm_source=kernelacademy&utm_medium=header` },
     ],
   },
   { label: '블로그', href: '/insights' },
   /** 유일한 행동 유도. 헤더 버튼 대신 메뉴 안에 두고 강조만 다르게 준다. */
   { label: '가입하기', href: '/join', cta: true },
 ] as const;
+
+/** 같은 팀이 따로 운영하는 커뮤니티, 현장 강의, 공개 세법 도구. 커리큘럼 자체는 어떤 외부 도구도 요구하지 않는다. */
+export const ECOSYSTEM_LINKS = [
+  {
+    key: 'chat',
+    label: '실무자 오픈채팅',
+    href: 'https://open.kakao.com/o/gAUK185h',
+    body: '회계사, 세무사, 재무담당자가 실무에 AI를 쓰다 막힌 질문과 해결 사례를 매일 나눕니다. 누구나 들어올 수 있습니다.',
+    sourceLabel: '카카오톡 오픈채팅',
+    external: true,
+    utm: false,
+  },
+  {
+    key: 'bootcamp',
+    label: '오프라인 부트캠프',
+    href: BOOTCAMP_PATH,
+    body: '강남역에서 반나절 또는 하루 동안 본인 노트북에 결과물을 만들어 가는 수업입니다. 일정과 수강료는 부트캠프 페이지에 있습니다.',
+    sourceLabel: 'kernelacademy.io/bootcamp',
+    external: false,
+    utm: true,
+  },
+  {
+    key: 'taxdoctor',
+    label: 'TaxDoctor 세법 리서치',
+    href: 'https://taxdoctorai.com/',
+    body: '법, 시행령, 시행규칙을 한 화면에 펼치는 세법 3단보기와 공개 세법 MCP를 가입 없이 무료로 씁니다. 조문과 판례 번호가 붙은 검토 초안을 만드는 세무 검토 AI입니다.',
+    sourceLabel: 'taxdoctorai.com',
+    external: true,
+    utm: true,
+  },
+] as const;
+
+export type EcosystemMedium = 'header' | 'landing' | 'footer';
+
+export function ecosystemHref(
+  item: Pick<(typeof ECOSYSTEM_LINKS)[number], 'href' | 'utm'>,
+  medium: EcosystemMedium,
+): string {
+  return item.utm ? `${item.href}?utm_source=kernelacademy&utm_medium=${medium}` : item.href;
+}
 
 /**
  * 블로그 분류. 바깥에서 안으로 좁혀 온다 —

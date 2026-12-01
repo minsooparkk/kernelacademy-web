@@ -6,7 +6,7 @@ import PersonSlot from '../components/PersonSlot.astro';
 import PostCover from '../components/PostCover.astro';
 import Figure from '../components/Figure.astro';
 import EmptyCells from '../components/figures/EmptyCells.astro';
-import { SITE, CATEGORIES } from '../data/site';
+import { SITE, CATEGORIES, ECOSYSTEM_LINKS, ecosystemHref } from '../data/site';
 
 /** 최근 글 3편. 홈에 사진이 들어오는 유일한 자리이자, 블로그로 가는 길이기도 하다. */
 const recent = (await getCollection('insights'))
@@ -189,6 +189,41 @@ const schema = {
     </div>
   </section>
 
+  <!-- 함께 운영하는 곳 -->
+  <section class="section eco">
+    <div class="wrap two">
+      <div>
+        <h2 class="lead-h">혼자 하다 막히면 함께 할 수 있습니다</h2>
+        <p class="small muted eco-intro">
+          이 커리큘럼을 만드는 사람들이 오픈채팅과 오프라인 수업, 세법 도구를 따로 운영합니다. 자료를 읽고 실습하는 데에는 이 가운데 어느 것도 필요하지 않습니다.
+        </p>
+      </div>
+      <ul class="eco-list">
+        {
+          ECOSYSTEM_LINKS.map((item) => (
+            <li>
+              <a
+                href={ecosystemHref(item, 'landing')}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="eco-head">
+                  <span class="p-title">{item.label}</span>
+                  <span class="eco-src small muted">
+                    <span>{item.sourceLabel}</span>
+                    <span aria-hidden="true" class="eco-arr">{item.external ? '↗' : '→'}</span>
+                    {item.external && <span class="sr-only">, 새 탭에서 열림</span>}
+                  </span>
+                </span>
+                <span class="eco-body small muted">{item.body}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <section class="section join-band section--soft">
     <div class="wrap">
       <div class="jb">
@@ -282,6 +317,71 @@ const schema = {
   .p-title { font-size: 1.08rem; font-weight: 600; line-height: 1.5; margin: 0 0 0.4rem; }
   .p-lede { margin: 0 0 0.5rem; }
   .p-date { color: var(--ink-3); font-family: var(--sans); }
+
+  .eco .lead-h { margin-top: 0; }
+  .eco-intro { margin: 0.9rem 0 0; max-width: 24rem; line-height: 1.75; }
+  .eco-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .eco-list li {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .eco-list a {
+    display: block;
+    padding: 1.45rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .eco-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  @media (min-width: 40rem) {
+    .eco-head {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+  .eco-head .p-title { margin: 0; }
+  .eco-list a:hover .p-title { text-decoration: underline; text-underline-offset: 3px; }
+  .eco-src {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--sans);
+    flex: none;
+    transition: color 0.15s ease;
+  }
+  .eco-list a:hover .eco-src { color: var(--ink); }
+  .eco-arr {
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  .eco-list a:hover .eco-arr { transform: translate(2px, -2px); }
+  .eco-list a:not([target='_blank']):hover .eco-arr { transform: translateX(3px); }
+  .eco-body {
+    display: block;
+    margin-top: 0.45rem;
+    max-width: 38rem;
+    line-height: 1.7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eco-src,
+    .eco-arr {
+      transition: none;
+    }
+    .eco-list a:hover .eco-arr,
+    .eco-list a:not([target='_blank']):hover .eco-arr {
+      transform: none;
+    }
+  }
 
   .join-band .lead-h { margin-top: 0; }
   .jb { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; justify-content: space-between; }

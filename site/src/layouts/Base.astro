@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, COMPANY, NAV, YOUTUBE, SUPABASE_REF } from '../data/site';
+import { SITE, COMPANY, NAV, YOUTUBE, SUPABASE_REF, ECOSYSTEM_LINKS, ecosystemHref } from '../data/site';
 
 interface Props {
   title?: string;
@@ -292,6 +292,18 @@ const csp = [
             <a href="/insights">블로그</a>
             <a href="/privacy">개인정보 처리방침</a>
             <a href={YOUTUBE.url} rel="noopener">유튜브 「{YOUTUBE.name}」</a>
+            {
+              ECOSYSTEM_LINKS.map((item) => (
+                <a
+                  href={ecosystemHref(item, 'footer')}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                >
+                  {item.label}
+                  {item.external && <span class="sr-only">, 새 탭에서 열림</span>}
+                </a>
+              ))
+            }
           </nav>
         </div>
 
