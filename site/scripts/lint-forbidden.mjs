@@ -10,8 +10,9 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 
 const FORBIDDEN = ['자격', '인증', '검정', '공인', 'Gridie', '그리디'];
 
